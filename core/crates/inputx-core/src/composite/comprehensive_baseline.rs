@@ -5649,6 +5649,20 @@ mod tests {
         );
     }
 
+    /// Class B polish (user report 2026-11-30): "chanjia 产假第一，掺假第二，
+    /// 缠夹听着不像个词". 掺假 led on tier 4; 缠夹 is a real (dialect) word, so
+    /// it stays visible behind the two boosted ones.
+    #[test]
+    fn polish_chanjia_full_order() {
+        let top10 = mixed_top10("chanjia".as_bytes());
+        let want = ["产假", "掺假", "缠夹"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "chanjia: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Class D2 polish (user report 2026-10-22): "jiepi 洁癖 第一，揭批 不是词".
     /// 揭批 led 洁癖 on tier 4; excluding it lets 洁癖 lead.
     #[test]
