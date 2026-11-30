@@ -5663,6 +5663,19 @@ mod tests {
         );
     }
 
+    /// Class A polish (user report 2026-11-30): "danci 单次 第二".
+    /// 单次 was on no v2 surface; modern_vocab at tier 4 puts it after 单词.
+    #[test]
+    fn polish_danci_adds_danci_second() {
+        let top10 = mixed_top10("danci".as_bytes());
+        let want = ["单词", "单次"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "danci: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Class D2 polish (user report 2026-10-22): "jiepi 洁癖 第一，揭批 不是词".
     /// 揭批 led 洁癖 on tier 4; excluding it lets 洁癖 lead.
     #[test]
