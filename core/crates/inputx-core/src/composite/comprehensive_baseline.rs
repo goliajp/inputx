@@ -5676,6 +5676,18 @@ mod tests {
         );
     }
 
+    /// Class B polish (user report 2026-11-30): "yuyue 预约第一".
+    /// 愉悦 led 逾越 and 预约 on tier 4; one boost row puts 预约 first.
+    #[test]
+    fn polish_yuyue_yuyue_leads() {
+        let top10 = mixed_top10("yuyue".as_bytes());
+        assert_eq!(
+            top10.first().map(String::as_str),
+            Some("预约"),
+            "yuyue: expected 预约 first; got top10={top10:?}"
+        );
+    }
+
     /// Class D2 polish (user report 2026-10-22): "jiepi 洁癖 第一，揭批 不是词".
     /// 揭批 led 洁癖 on tier 4; excluding it lets 洁癖 lead.
     #[test]
