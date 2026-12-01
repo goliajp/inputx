@@ -5688,6 +5688,20 @@ mod tests {
         );
     }
 
+    /// Class C polish (user report 2026-12-02): "yeyu 业余 揶揄，不要谣谚，这不像个词，
+    /// 如果你实在觉得是就放最后作为五笔里的低分". The wubi phrase 谣谚 led via the
+    /// wx>px engine order; tier 5 keeps it typeable behind the two pinyin words.
+    #[test]
+    fn polish_yeyu_order() {
+        let top10 = mixed_top10("yeyu".as_bytes());
+        let want = ["业余", "揶揄", "谣谚"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "yeyu: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Class D2 polish (user report 2026-10-22): "jiepi 洁癖 第一，揭批 不是词".
     /// 揭批 led 洁癖 on tier 4; excluding it lets 洁癖 lead.
     #[test]
