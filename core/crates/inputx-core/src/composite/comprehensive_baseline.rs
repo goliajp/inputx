@@ -5714,6 +5714,23 @@ mod tests {
         );
     }
 
+    /// Class A polish (user report 2026-12-03): "adidasi 阿迪达斯 阿弟大肆不要".
+    /// 阿迪达斯 was only in the v1 library; the v2 lead was the composed
+    /// 阿弟大肆 (score 260000). With the word on v2 the composition is gone.
+    #[test]
+    fn polish_adidasi_adidasi_leads() {
+        let top10 = mixed_top10("adidasi".as_bytes());
+        assert_eq!(
+            top10.first().map(String::as_str),
+            Some("阿迪达斯"),
+            "adidasi: expected 阿迪达斯 first; got top10={top10:?}"
+        );
+        assert!(
+            !top10.iter().any(|w| w == "阿弟大肆"),
+            "adidasi: 阿弟大肆 should not appear; got top10={top10:?}"
+        );
+    }
+
     /// Class D2 polish (user report 2026-10-22): "jiepi 洁癖 第一，揭批 不是词".
     /// 揭批 led 洁癖 on tier 4; excluding it lets 洁癖 lead.
     #[test]
