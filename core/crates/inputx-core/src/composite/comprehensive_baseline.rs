@@ -7488,18 +7488,18 @@ mod tests {
         );
     }
 
-    /// Class A polish (user report 2026-12-03): "鸡崽在 jizai 第三".
-    /// 鸡崽 was on no v2 surface; added on tier 4 behind the cedict
-    /// words 记载 and 机载, ahead of the Japanese 自在.
+    /// Class A then B polish (user reports 2026-12-03): "鸡崽在 jizai 第三",
+    /// then "jizai 鸡崽". 鸡崽 was on no v2 surface; added on tier 4, then
+    /// boosted to lead ahead of the cedict words 记载 and 机载.
     ///
     /// Before: [记载, 机载, 自在, じざい, ジザイ]
     #[test]
-    fn polish_jizai_jizai_third() {
+    fn polish_jizai_jizai_leads() {
         let top10 = mixed_top10("jizai".as_bytes());
         assert_eq!(
-            top10.get(2).map(String::as_str),
+            top10.first().map(String::as_str),
             Some("鸡崽"),
-            "jizai: expected 鸡崽 at #2; got top10={top10:?}"
+            "jizai: expected 鸡崽 first; got top10={top10:?}"
         );
     }
 
