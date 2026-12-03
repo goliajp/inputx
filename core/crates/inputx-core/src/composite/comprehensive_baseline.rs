@@ -7488,6 +7488,21 @@ mod tests {
         );
     }
 
+    /// Class A polish (user report 2026-12-03): "鸡崽在 jizai 第三".
+    /// 鸡崽 was on no v2 surface; added on tier 4 behind the cedict
+    /// words 记载 and 机载, ahead of the Japanese 自在.
+    ///
+    /// Before: [记载, 机载, 自在, じざい, ジザイ]
+    #[test]
+    fn polish_jizai_jizai_third() {
+        let top10 = mixed_top10("jizai".as_bytes());
+        assert_eq!(
+            top10.get(2).map(String::as_str),
+            Some("鸡崽"),
+            "jizai: expected 鸡崽 at #2; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
