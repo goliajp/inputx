@@ -7503,6 +7503,21 @@ mod tests {
         );
     }
 
+    /// Class A polish (user report 2026-12-04): "hengtiao 横条". 横条 was
+    /// only in the v1 library, so v2 returned no candidate at all; added on
+    /// tier 4.
+    ///
+    /// Before: []
+    #[test]
+    fn polish_hengtiao_hengtiao_leads() {
+        let top10 = mixed_top10("hengtiao".as_bytes());
+        assert_eq!(
+            top10.first().map(String::as_str),
+            Some("横条"),
+            "hengtiao: expected 横条 first; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
