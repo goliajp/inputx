@@ -7518,6 +7518,24 @@ mod tests {
         );
     }
 
+    #[test]
+    fn polish_lianlian_excludes_nonstandalone_words() {
+        let mut engine = CompositeEngine::new();
+        engine.set_mode(Mode::Mixed);
+        engine.set_auto_commit_policy(AutoCommitPolicy::Never);
+        engine.set_japanese_enabled(true);
+        for &letter in b"lianlian" {
+            let _ = engine.handle_letter(letter);
+        }
+        let candidates = engine.candidates();
+        assert_eq!(candidates.first().map(|c| c.word.as_str()), Some("连连"));
+        assert!(
+            candidates
+                .iter()
+                .all(|c| !matches!(c.word.as_str(), "恋恋" | "涟涟"))
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
