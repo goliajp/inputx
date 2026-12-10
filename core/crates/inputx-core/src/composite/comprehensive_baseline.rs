@@ -7536,6 +7536,22 @@ mod tests {
         );
     }
 
+    /// Class B polish (user report 2026-12-10): "dasan 打伞 打散 大三".
+    /// All three are cedict words on tier 4; 大三 led on codepoint/freq.
+    /// 大三 (third-year student) is a real word, so it stays, third.
+    ///
+    /// Before: [大三, 打散, 打伞, ださん, ダサン]
+    #[test]
+    fn polish_dasan_full_order() {
+        let top10 = mixed_top10("dasan".as_bytes());
+        let want = ["打伞", "打散", "大三"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "dasan: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
