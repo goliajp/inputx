@@ -7591,6 +7591,18 @@ mod tests {
         );
     }
 
+    /// Class D2 polish (same report, second half): "起泡不是词".
+    /// CEDICT lists 起泡 (to foam, to blister), so it stays in the dict and
+    /// is only hidden from the qipao candidates via exclusions_v1.tsv.
+    #[test]
+    fn polish_qipao_hides_qipao_foam() {
+        let top10 = mixed_top10("qipao".as_bytes());
+        assert!(
+            !top10.iter().any(|w| w == "起泡"),
+            "qipao: 起泡 should be hidden; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
