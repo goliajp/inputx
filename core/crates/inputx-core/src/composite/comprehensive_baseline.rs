@@ -7578,6 +7578,19 @@ mod tests {
         );
     }
 
+    /// Class B polish (user report 2026-12-15): "qipao 气泡 起跑 旗袍".
+    /// 旗袍 led on tier 3; a full-order cascade puts the three on tier 1.
+    #[test]
+    fn polish_qipao_full_order() {
+        let top10 = mixed_top10("qipao".as_bytes());
+        let want = ["气泡", "起跑", "旗袍"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "qipao: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
