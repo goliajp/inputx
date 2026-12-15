@@ -7552,6 +7552,19 @@ mod tests {
         );
     }
 
+    /// Class B polish (user report 2026-12-15): "lanke 揽客第一".
+    /// 兰科 (the orchid family) led 揽客 by about 1000 points on tier 4;
+    /// a single quickfix row puts the everyday word first.
+    #[test]
+    fn polish_lanke_lanke_leads() {
+        let top10 = mixed_top10("lanke".as_bytes());
+        assert_eq!(
+            top10.first().map(String::as_str),
+            Some("揽客"),
+            "lanke: expected 揽客 first; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
