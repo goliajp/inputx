@@ -7565,6 +7565,19 @@ mod tests {
         );
     }
 
+    /// Class A polish (user report 2026-12-15): "chouchou 瞅瞅".
+    /// 瞅瞅 was only in the v1 library, so v2 led with 仇雠 (tier 4) and the
+    /// Japanese 町長; a tier-3 modern_vocab row makes the everyday word first.
+    #[test]
+    fn polish_chouchou_chouchou_leads() {
+        let top10 = mixed_top10("chouchou".as_bytes());
+        assert_eq!(
+            top10.first().map(String::as_str),
+            Some("瞅瞅"),
+            "chouchou: expected 瞅瞅 first; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
