@@ -7603,6 +7603,17 @@ mod tests {
         );
     }
 
+    /// Class A polish (user report 2026-12-16): "shuzi 数字 梳子 庶子 竖子".
+    /// 竖子 was only in the v1 library; modern_vocab puts it on v2.
+    #[test]
+    fn polish_shuzi_adds_shuzi_boy() {
+        let top10 = mixed_top10("shuzi".as_bytes());
+        assert!(
+            top10.iter().any(|w| w == "竖子"),
+            "shuzi: 竖子 should be a candidate; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
