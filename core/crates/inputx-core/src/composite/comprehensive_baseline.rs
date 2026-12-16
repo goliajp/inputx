@@ -7614,6 +7614,19 @@ mod tests {
         );
     }
 
+    /// Class B polish (same report): full order 数字 梳子 庶子 竖子.
+    /// 叔子 sat between 梳子 and 庶子 and 竖子 was #6; cascade on tier 1.
+    #[test]
+    fn polish_shuzi_full_order() {
+        let top10 = mixed_top10("shuzi".as_bytes());
+        let want = ["数字", "梳子", "庶子", "竖子"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "shuzi: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
