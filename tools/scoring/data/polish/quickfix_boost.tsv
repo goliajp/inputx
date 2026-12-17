@@ -304,7 +304,7 @@ lunbi	伦比	30000
 jiwei	纪委	55000
 # RETIRED-r10-bad-order tongbao	通报	55000
 # RETIRED-conflict qingjie	清洁	50000
-tongyi	统一	55000
+tongyi	同意	55000	# user 2026-12-18: "tongyi 同意第一"; before: 统一 553550 (boost 55000 + prior 13), 同意 464882; 统一 boost dropped since the prior keeps it ahead of any 同意 boost
 jijian	纪检	50000
 # RETIRED-r10-bad-order jiancha	监察	50000
 # RETIRED-conflict huiyi	会议	55000
