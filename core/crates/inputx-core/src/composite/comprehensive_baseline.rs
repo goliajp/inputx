@@ -7750,6 +7750,19 @@ mod tests {
         );
     }
 
+    /// Class B polish (user 2026-12-18, via devops word list): "muke 慕课".
+    /// 慕课 has no modern_freq score; the peer led on modern_freq.
+    #[test]
+    fn polish_muke_muke_leads() {
+        let top10 = mixed_top10("muke".as_bytes());
+        let want = ["慕课", "木刻"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "muke: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
