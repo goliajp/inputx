@@ -7763,6 +7763,19 @@ mod tests {
         );
     }
 
+    /// Class B polish (user 2026-12-19): "zhuanquan 转圈第一".
+    /// Both are tier-4 cedict words; 专权 led on modern_freq (403449 vs 400732).
+    #[test]
+    fn polish_zhuanquan_zhuanquan_leads() {
+        let top10 = mixed_top10("zhuanquan".as_bytes());
+        let want = ["转圈", "专权"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "zhuanquan: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
