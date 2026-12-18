@@ -7671,6 +7671,20 @@ mod tests {
         );
     }
 
+    /// Class B polish (user report 2026-12-18): "niaoyu 鸟语第一".
+    /// 鸟羽 and 鸟语 both sat on tier 4 at 380000 with no modern_freq
+    /// score, so codepoint order put 鸟羽 first; 鸟羽 must stay right behind.
+    #[test]
+    fn polish_niaoyu_niaoyu_leads() {
+        let top10 = mixed_top10("niaoyu".as_bytes());
+        let want = ["鸟语", "鸟羽"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "niaoyu: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
