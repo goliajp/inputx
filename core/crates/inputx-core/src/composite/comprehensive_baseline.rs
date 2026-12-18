@@ -7698,6 +7698,19 @@ mod tests {
         );
     }
 
+    /// Class B polish (user 2026-12-18, via devops word list): "ruzhi 入职".
+    /// 入职 has no modern_freq score; the peer led on modern_freq.
+    #[test]
+    fn polish_ruzhi_ruzhi_leads() {
+        let top10 = mixed_top10("ruzhi".as_bytes());
+        let want = ["入职", "乳汁", "乳脂"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "ruzhi: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
