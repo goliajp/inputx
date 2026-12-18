@@ -7640,6 +7640,23 @@ mod tests {
         );
     }
 
+    /// Class B polish (user report 2026-12-18): "shiqu 失去 市区 时区 拾取
+    /// 视区 识趣 逝去 石渠". 逝去 and 识趣 outscored 时区 and 拾取 on
+    /// modern_freq, and 视区 has no modern_freq; a full-order cascade puts
+    /// all eight on tier 1.
+    #[test]
+    fn polish_shiqu_full_order() {
+        let top10 = mixed_top10("shiqu".as_bytes());
+        let want = [
+            "失去", "市区", "时区", "拾取", "视区", "识趣", "逝去", "石渠",
+        ];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "shiqu: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
