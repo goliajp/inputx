@@ -7657,6 +7657,20 @@ mod tests {
         );
     }
 
+    /// Class B polish (user report 2026-12-18): "huihua 绘画 会话 回话 灰化".
+    /// 会话 has no modern_freq score, so it sat behind 回话; full-order
+    /// cascade puts the four on tier 1.
+    #[test]
+    fn polish_huihua_full_order() {
+        let top10 = mixed_top10("huihua".as_bytes());
+        let want = ["绘画", "会话", "回话", "灰化"];
+        assert_eq!(
+            top10.get(..want.len()),
+            Some(&want.map(String::from)[..]),
+            "huihua: expected order {want:?}; got top10={top10:?}"
+        );
+    }
+
     /// Phase 7d framework rule (same 2026-08-05 report, second half:
     /// "预测逻辑上要做好排序，matching 怎么都应该是有序的"). The v2 prefix
     /// band orders by 字数 first inside a single tier, so a word always
